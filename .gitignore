@@ -1,0 +1,5 @@
+/target
+*.log
+config.toml
+.DS_Store
+Thumbs.db
