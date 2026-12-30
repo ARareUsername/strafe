@@ -2146,12 +2146,13 @@ impl WindowState {
 
         // Glass mode switch
         let glass_y = app_r.t + 108.0;
+        let glass_lbl_w = self.measure_text_w("Glass mode", &self.fonts.body_med);
         self.draw_text(
             rt,
             b,
             "Glass mode",
             &self.fonts.body_med,
-            Rect::new(app_r.l + 16.0, glass_y, app_r.l + 120.0, glass_y + 28.0),
+            Rect::new(app_r.l + 16.0, glass_y, app_r.l + 16.0 + glass_lbl_w + 4.0, glass_y + 28.0),
             pal.ink,
         );
         self.draw_text(
@@ -2159,7 +2160,7 @@ impl WindowState {
             b,
             "Translucent frosted acrylic backdrop",
             &self.fonts.small_muted,
-            Rect::new(app_r.l + 114.0, glass_y, app_r.r - 76.0, glass_y + 28.0),
+            Rect::new(app_r.l + 16.0 + glass_lbl_w + 12.0, glass_y, app_r.r - 76.0, glass_y + 28.0),
             pal.ink_muted,
         );
         self.draw_switch(
@@ -2252,12 +2253,13 @@ impl WindowState {
 
         // Animations switch
         let anim_y = app_r.t + 232.0;
+        let anim_lbl_w = self.measure_text_w("Animations", &self.fonts.body_med);
         self.draw_text(
             rt,
             b,
             "Animations",
             &self.fonts.body_med,
-            Rect::new(app_r.l + 16.0, anim_y, app_r.l + 120.0, anim_y + 28.0),
+            Rect::new(app_r.l + 16.0, anim_y, app_r.l + 16.0 + anim_lbl_w + 4.0, anim_y + 28.0),
             pal.ink,
         );
         self.draw_text(
@@ -2265,7 +2267,7 @@ impl WindowState {
             b,
             "Spring motion & hover transitions",
             &self.fonts.small_muted,
-            Rect::new(app_r.l + 114.0, anim_y, app_r.r - 76.0, anim_y + 28.0),
+            Rect::new(app_r.l + 16.0 + anim_lbl_w + 12.0, anim_y, app_r.r - 76.0, anim_y + 28.0),
             pal.ink_muted,
         );
         self.draw_switch(
@@ -2360,12 +2362,13 @@ impl WindowState {
 
         // Hotkey audio cue
         let r3 = beh_r.t + 98.0;
+        let audio_lbl_w = self.measure_text_w("Hotkey audio cue", &self.fonts.body_med);
         self.draw_text(
             rt,
             b,
             "Hotkey audio cue",
             &self.fonts.body_med,
-            Rect::new(beh_r.l + 16.0, r3, beh_r.l + 160.0, r3 + 26.0),
+            Rect::new(beh_r.l + 16.0, r3, beh_r.l + 16.0 + audio_lbl_w + 4.0, r3 + 26.0),
             pal.ink,
         );
         self.draw_text(
@@ -2373,7 +2376,7 @@ impl WindowState {
             b,
             "Quiet high/low tone when toggled mid-game",
             &self.fonts.small_muted,
-            Rect::new(beh_r.l + 150.0, r3, beh_r.r - 74.0, r3 + 26.0),
+            Rect::new(beh_r.l + 16.0 + audio_lbl_w + 12.0, r3, beh_r.r - 74.0, r3 + 26.0),
             pal.ink_muted,
         );
         self.draw_switch(
@@ -2387,12 +2390,13 @@ impl WindowState {
 
         // Auto-pause restricted games
         let r4 = beh_r.t + 142.0;
+        let ap_lbl_w = self.measure_text_w("Auto-pause restricted games", &self.fonts.body_med);
         self.draw_text(
             rt,
             b,
             "Auto-pause restricted games",
             &self.fonts.body_med,
-            Rect::new(beh_r.l + 16.0, r4, beh_r.l + 220.0, r4 + 26.0),
+            Rect::new(beh_r.l + 16.0, r4, beh_r.l + 16.0 + ap_lbl_w + 4.0, r4 + 26.0),
             pal.ink,
         );
         self.draw_text(
@@ -2400,7 +2404,7 @@ impl WindowState {
             b,
             "Pause SOCD automatically in CS2, CoD, and Tarkov",
             &self.fonts.small_muted,
-            Rect::new(beh_r.l + 216.0, r4, beh_r.r - 74.0, r4 + 26.0),
+            Rect::new(beh_r.l + 16.0 + ap_lbl_w + 12.0, r4, beh_r.r - 74.0, r4 + 26.0),
             pal.ink_muted,
         );
         self.draw_switch(
